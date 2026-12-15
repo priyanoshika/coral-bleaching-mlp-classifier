@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coral Reef Bleaching Prediction</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #3b2d38 0%, #24293e 50%, #1c2233 100%);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      display: grid;
+      grid-template-columns: 1fr 1.3fr 1fr;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .side-panel {
+      text-align: center;
+      padding: 16px;
+    }
+
+    .side-panel h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    .result-text {
+      margin-top: 16px;
+      font-size: 1.15rem;
+      font-weight: 500;
+      color: #e2e8f0;
+      line-height: 1.5;
+    }
+
+    .form-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .form-panel input {
+      width: 100%;
+      padding: 11px 14px;
+      background: rgba(15, 20, 34, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 5px;
+      color: #ffffff;
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .form-panel input::placeholder {
+      color: #94a3b8;
+    }
+
+    .form-panel input:focus {
+      border-color: #4a90e2;
+    }
+
+    .btn-primary {
+      margin-top: 6px;
+      width: 100%;
+      padding: 11px;
+      background: linear-gradient(180deg, #569be6 0%, #3b7bc4 100%);
+      border: none;
+      border-radius: 5px;
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.92;
+    }
+
+    .btn-secondary {
+      width: 100%;
+      padding: 8px;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 5px;
+      color: #cbd5e1;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    @media (max-width: 900px) {
+      .container {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="side-panel">
+      <h1>Predicting<br>Coral Reef Bleaching</h1>
+    </div>
+
+    <form class="form-panel" action="/predict" method="post">
+      <input type="number" name="de" step="0.1" min="0.5" max="23.0" placeholder="Depth in meters (0.5 - 23.0)" required>
+      <input type="number" name="st" step="1" min="0" max="1" placeholder="Storms (No = 0, Yes = 1)" required>
+      <input type="number" name="hu" step="1" min="0" max="3" placeholder="Human Impact (None = 0, Low = 1, Moderate = 2, High = 3)" required>
+      <input type="number" name="si" step="1" min="0" max="3" placeholder="Siltation (Never = 0, Occasionally = 1, Often = 2, Always = 3)" required>
+      <input type="number" name="dy" step="1" min="0" max="3" placeholder="Dynamite (None = 0, Low = 1, Moderate = 2, High = 3)" required>
+      <input type="number" name="po" step="1" min="0" max="3" placeholder="Poison (None = 0, Low = 1, Moderate = 2, High = 3)" required>
+      <input type="number" name="se" step="1" min="0" max="3" placeholder="Sewage (None = 0, Low = 1, Moderate = 2, High = 3)" required>
+      <input type="number" name="in" step="1" min="0" max="3" placeholder="Industrial (None = 0, Low = 1, Moderate = 2, High = 3)" required>
+      <input type="number" name="co" step="1" min="0" max="3" placeholder="Commercial (None = 0, Low = 1, Moderate = 2, High = 3)" required>
+
+      <button type="submit" class="btn-primary">Predict</button>
+      <button type="button" class="btn-secondary" onclick="fillSampleBleaching()">Fill Sample Bleaching Input</button>
+    </form>
+
+    <div class="side-panel">
+      <h1>Prediction</h1>
+      <p class="result-text">{{ prediction_text }}</p>
+    </div>
+  </div>
+
+  <script>
+    function fillSampleBleaching() {
+      const sample = {
+        de: "6.0",
+        st: "1",
+        hu: "3",
+        si: "0",
+        dy: "3",
+        po: "2",
+        se: "1",
+        in: "0",
+        co: "0"
+      };
+      for (const [name, value] of Object.entries(sample)) {
+        const input = document.querySelector(`input[name="${name}"]`);
+        if (input) input.value = value;
+      }
+    }
+  </script>
+</body>
+</html>
